@@ -1,0 +1,52 @@
+# ── Секреты и конфигурация окружения ──
+.env
+.env.local
+.env.production
+
+# ── Python / Django ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv
+*.egg-info/
+dist/
+build/
+db.sqlite3
+
+# ── Файлы, которые монтируются через volumes ──
+# (не нужно копировать их в образ, они подтянутся с хоста)
+media/
+staticfiles/
+logs/
+backups/
+
+# ── Git ──
+.git/
+.gitignore
+
+# ── IDE и редакторы ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Операционная система ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Docker (чтобы не копировать сами файлы оркестрации) ──
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# ── Документация и тесты ──
+README.md
+docs/
+tests/
+.pytest_cache/

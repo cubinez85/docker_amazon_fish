@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рыбы реки Амазонка</title>
+    <link rel="stylesheet" href="{% static 'css/aquarium.css' %}">
+</head>
+<body>
+<div class="app">
+    <h1>🐟 Рыбы реки Амазонка</h1>
+
+    <div class="controls">
+        <label>🌊 Фон аквариума:
+            <select id="bg-select"></select>
+        </label>
+    </div>
+
+    <div id="aquarium" class="aquarium"></div>
+
+    <!-- Модальное окно с информацией о рыбе -->
+    <div id="fish-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-body">
+                <img id="modal-img" src="" alt="">
+                <div class="modal-info">
+                    <h2 id="modal-name"></h2>
+                    <p class="latin" id="modal-latin"></p>
+                    <p class="habitat" id="modal-habitat"></p>
+                    <p class="description" id="modal-description"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/aquarium.js' %}"></script>
+</body>
+</html>

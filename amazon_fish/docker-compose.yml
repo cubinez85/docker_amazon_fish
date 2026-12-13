@@ -1,0 +1,59 @@
+services:
+  # ──────────────────────────────────────────────
+  # PostgreSQL
+  # ──────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: amazon_fish_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # ports убран полностью — БД доступна только внутри сети Docker
+    networks:
+      - amazon_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ──────────────────────────────────────────────
+  # Django + Gunicorn
+  # ──────────────────────────────────────────────
+  web:
+    image: cubinez85/amazon-fish:amazon_fish-web-latest
+    container_name: amazon_fish_web
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+    ports:
+      - "8094:8094"
+    volumes:
+      - ./media:/app/media
+      - ./staticfiles:/app/staticfiles
+      - ./logs:/app/logs
+      - ./config:/app/config          # ← НОВОЕ: монтируем код
+      - ./fish:/app/fish              # ← НОВОЕ: app fish
+      - ./backgrounds:/app/backgrounds  # ← НОВОЕ: app backgrounds
+      - ./templates:/app/templates    # ← НОВОЕ: шаблоны
+      - ./static:/app/static          # ← НОВОЕ: статика
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - amazon_net
+
+volumes:
+  pgdata:
+    driver: local
+
+networks:
+  amazon_net:
+    driver: bridge
